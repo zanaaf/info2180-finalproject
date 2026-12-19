@@ -13,7 +13,7 @@ body {
 /* Website Header */
 
 #website-header {
-    height: 5vh;
+    height: 5vmin;
     padding: 1vmax;
     padding-left: 2vmax;
 
@@ -110,9 +110,12 @@ body {
     font-size: 1rem;
     background-color: #4F46E5;
     color: #EDEDFC;
+
+    transition: all 50ms;
 }
 #login-view form > button:hover {
-    background-color: #5f56f9;
+    transform:translate(0, -0.2rem);
+    box-shadow: 0 0.2rem 0.2rem #4F46E555;
 }
 #login-view > footer {
     margin-top: 7vmin;

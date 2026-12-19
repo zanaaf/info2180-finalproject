@@ -13,7 +13,9 @@
   <title>Dolphin CRM</title>
   <link rel="icon" href="images/website-logo.png"></icon>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js"></script>
+
+  <script src="js/app.js" type="text/javascript"></script>
+  <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
 </head>
 <body>
     <header id="website-header">
@@ -27,15 +29,15 @@
             <a href="#" data-page="new_contact.php">New Contact</a>
             <a href="#" data-page="users.php" id="users-link">Users</a>
             <hr>
-            <a href="#" id="logout">Logout</a>
+            <a href="#" onclick="onClick_Logout(event)" id="logout">Logout</a>
         </nav>
     </section>
 
     <main id="main">
         <section id="login-view">
-            <form id="login-form" class="login-box" action="api/login.php" data-ajax novalidate>
+            <form id="login-form" class="login-box" action="api/login.php" method="post" onsubmit="onSubmit_Login(event)" data-ajax novalidate>
                 <h1>Login</h1>
-                <div class="message"></div>
+                <div id="login-message"></div>
                 <input type="email" name="email" placeholder="Email address" required>
                 <input type="password" name="password" placeholder="Password" required>
                 <button class="btn" type="submit">Login</button>
@@ -46,8 +48,7 @@
             </footer>
         </section>
 
-        <section id="app-view" class="layout">
-
+        <section id="app-view">
         </section>
     </main>
 

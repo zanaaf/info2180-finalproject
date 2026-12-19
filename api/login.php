@@ -2,8 +2,9 @@
 /*File: api/login.php
  * Purpose: Checks email and password, starts the session on success.
 */
+
 require '../includes/db.php';
-require '../includes/auth.php';
+require_once '../includes/auth.php';
 header('Content-Type: application/json');
 
 $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
@@ -14,8 +15,9 @@ if (!$email || $password === '') {
     exit;
 }
 
-$stmt = $pdo->prepare('SELECT * FROM Users WHERE email = ?');
-$stmt->execute([$email]);
+$stmt = $pdo->prepare('SELECT * FROM Users WHERE email = :email');
+$stmt->bindParam(":email", $email, PDO::PARAM_STR);
+$stmt->execute();
 $user = $stmt->fetch();
 
 if ($user && password_verify($password, $user['password'])) {
@@ -25,5 +27,6 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['role'] = $user['role'];
     echo json_encode(['success' => true, 'role' => $user['role']]);
 } else {
+    include "logout.php";
     echo json_encode(['success' => false, 'message' => 'Incorrect email or password.']);
 }
