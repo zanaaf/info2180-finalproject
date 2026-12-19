@@ -21,7 +21,7 @@
         <h1>Dolphin CRM</h1>
     </header>
 
-    <section hidden>
+    <section id="navigation-container" hidden>
         <nav id="navigation-sidebar">
             <a href="#" data-page="dashboard.php">Home</a>
             <a href="#" data-page="new_contact.php">New Contact</a>
@@ -34,16 +34,19 @@
     <main id="main">
         <section id="login-view">
             <form id="login-form" class="login-box" action="api/login.php" data-ajax novalidate>
-            <h1>Login</h1>
-            <div class="message"></div>
-            <input type="email" name="email" placeholder="Email address" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <button class="btn" type="submit">Login</button>
-            <p class="copy">Copyright © 2026 Dolphin CRM</p>
+                <h1>Login</h1>
+                <div class="message"></div>
+                <input type="email" name="email" placeholder="Email address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button class="btn" type="submit">Login</button>
             </form>
+
+            <footer>
+                <p>Copyright &copy; 2026 Dolphin CRM</p>
+            </footer>
         </section>
 
-        <section id="app-view" class="layout" hidden>
+        <section id="app-view" class="layout">
 
         </section>
     </main>
