@@ -1,3 +1,64 @@
 /* File: css/style.css
  * Purpose: Styling for the app
 */
+
+html {
+    background-color: #F3F4F6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    margin: 0;
+}
+main {
+    padding: 1vmax 2vmax;
+}
+
+/* Website Header */
+
+#website-header {
+    height: 3vmin;
+    padding: 1vmax;
+
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    gap: 2vmin;
+
+    background-color: #202938;
+    color: whitesmoke;
+}
+#website-header > img {
+    height: 100%;
+}
+#website-header > h1 {
+    margin: 0;
+    padding: 0;
+
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Navigation Bar */
+
+#navigation-sidebar {
+    margin-right: 2vmax;
+    padding: 1vmax;
+    height: 100vh;
+    float: left;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+}
+#navigation-sidebar > hr {
+    width: 100%;
+}
+#navigation-sidebar > a {
+    margin: 1vmin 1vmax 1vmin 1vmax;
+    color: #1E1E1E;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Login Page */
