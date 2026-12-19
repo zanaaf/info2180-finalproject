@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS Users (
   password VARCHAR(255) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
   role VARCHAR(20) NOT NULL,
-  created_at DATETIME NOT NULL
+  created_at DATETIME default CURRENT_TIMESTAMP
     );
 
 CREATE TABLE IF NOT EXISTS Contacts (
@@ -27,8 +27,8 @@ CREATE TABLE IF NOT EXISTS Contacts (
   type VARCHAR(20) NOT NULL,
   assigned_to INT NOT NULL,
   created_by INT NOT NULL,
-  created_at DATETIME NOT NULL,
-  updated_at DATETIME NOT NULL,
+  created_at DATETIME default CURRENT_TIMESTAMP,
+  updated_at DATETIME default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
   FOREIGN KEY (assigned_to) REFERENCES Users(id),
   FOREIGN KEY (created_by) REFERENCES Users(id)
     );
@@ -38,10 +38,10 @@ CREATE TABLE IF NOT EXISTS Notes (
   contact_id INT NOT NULL,
   comment TEXT NOT NULL,
   created_by INT NOT NULL,
-  created_at DATETIME NOT NULL,
+  created_at DATETIME default CURRENT_TIMESTAMP,
   FOREIGN KEY (contact_id) REFERENCES Contacts(id),
   FOREIGN KEY (created_by) REFERENCES Users(id)
     );
 
-INSERT INTO Users (firstname, lastname, password, email, role, created_at)
-VALUES ('Admin', 'User', '$2y$10$PH0ldhXnpvRsSF1xSopK1umu86EDrat3z2OXjUXPLX7cVknUGFKZK', 'admin@project2.com', 'Admin', NOW());
+INSERT INTO Users (firstname, lastname, password, email, role)
+VALUES ('Admin', 'User', '$2y$10$PH0ldhXnpvRsSF1xSopK1umu86EDrat3z2OXjUXPLX7cVknUGFKZK', 'admin@project2.com', 'Admin');
