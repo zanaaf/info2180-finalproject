@@ -225,8 +225,44 @@ main {
 #dashboard-table th {
     background-color: #F3F4F6;
 }
+#dashboard-table td {
+    color: #797d80;
+    font-weight: 500;
+}
 #dashboard-table th, #dashboard-table td {
     padding: 0.5em;
     border-collapse: collapse;
     text-align: left;;
+}
+.dashboard-contact-type {
+    padding: 0.28em;
+    border-radius: 1rem;
+    text-align: center;
+}
+/* Specificity shenanigans */
+#dashboard-table .contact-type-support {
+    background-color: #6168EA;
+    color: white;
+}
+#dashboard-table .contact-type-sales {
+    background-color: #F3CA49;
+    color: black;
+}
+#dashboard-table .dashboard-contact-name {
+    color:black;
+    font-weight: 700;
+}
+#dashboard-table .dashboard-view-contact {
+    margin-left: 1rem;
+    
+    border-color: transparent;
+    background-color: transparent;
+
+    font-weight: 600;
+    font-size: 1em;
+    color: #716FB5;
+}
+#dashboard-table .dashboard-view-contact:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
 }
