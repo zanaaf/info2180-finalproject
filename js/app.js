@@ -74,35 +74,35 @@ function onClick_dashboard_filter(event) {
     var filterBy = event.target.textContent.toLowerCase();
     allRecords.forEach(r => {
         var record = jQuery(r);
-        var divisions = record.find("td").get();
-
-        if (record.find("th")[0] != null) {
-            record.show();
+        if (record.find("th").length != 0) {
+            return;
         }
-        else if (divisions.length > 4) {
-            switch (filterBy) {
-                case "all":
+
+        var type = record.find(".dashboard-contact-type").length == 0 ? "" : record.find(".dashboard-contact-type")[0].textContent
+        var assigned = record.find(".dashboard-contact-assigned").length == 0 ? false : record.find(".dashboard-contact-assigned")[0].textContent == "1"
+
+        switch (filterBy) {
+            case "all":
+                record.show();
+            break;
+
+            case "sales lead":
+                if (type.toLowerCase() == "sales lead") {
                     record.show();
-                break;
+                }
+            break;
 
-                case "sales lead":
-                    if (divisions[3].textContent == "SALES LEAD") {
-                        record.show();
-                    }
-                break;
+            case "support":
+                if (type.toLowerCase() == "support") {
+                    record.show();
+                }
+            break;
 
-                case "support":
-                    if (divisions[3].textContent == "SUPPORT") {
-                        record.show();
-                    }
-                break;
-
-                case "assigned to me":
-                    if (divisions[5].textContent == "1") {
-                        record.show();
-                    }
-                break;
-            }
+            case "assigned to me":
+                if (assigned) {
+                    record.show();
+                }
+            break;
         }
     })
 }

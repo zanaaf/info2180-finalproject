@@ -18,9 +18,29 @@ if (getUserID() != -1) {   // any logged-in user (Admin or Member) can see the d
     $getContacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $contactHtml = "";
     foreach ($getContacts as $contact) {
+
+        // clean displayed with htmlspecialchars from auth.php
+        foreach ($contact as $key => $value) {
+            if (is_string($value)) {
+                $contact[$key] = e($value);
+            }
+        }
+
+        $rowHTML = <<<EOF
+        <tr>
+            <td class="dashboard-contact-id" hidden>%d</td>
+            <td>%s. %s %s</td>
+            <td>%s</td>
+            <td>%s</td>
+            <td><div class="dashboard-contact-type">%s</div></td>
+            <td><button class="dashboard-view-contact">View</button></td>
+            <td class="dashboard-contact-assigned" hidden>%d</td>
+        </tr>
+        EOF;
         $contactHtml .= sprintf(
-            '<tr><td>%s. %s %s</td><td>%s</td><td>%s</td><td><div class="dashboard-contact-type">%s</div></td><td><button class="dashboard-view-contact" data-id="%d">View</button></td><td hidden>%d</td></tr>',
-            e($contact["title"]), e($contact["firstname"]), e($contact["lastname"]), e($contact["email"]), e($contact["company"]), e($contact["type"]), (int)$contact["id"], getUserID() == $contact["assigned_to"] ? 1 : 0
+            $rowHTML,
+            $contact["id"], $contact["title"], $contact["firstname"], $contact["lastname"], 
+            $contact["email"], $contact["company"], $contact["type"], getUserID() == $contact["assigned_to"] ? 1 : 0
         );
     }
     
@@ -41,13 +61,14 @@ if (getUserID() != -1) {   // any logged-in user (Admin or Member) can see the d
         </div>
         <table id="dashboard-table">
             <tr id="dashboard-table-header">
+                <th hidden>Id<th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Company</th>
                 <th>Type</th>
                 <th></th>
-                <th hidden></th>
-            </tr>
+                <th hidden>Owned</th>
+            <tr>
             $contactHtml
         </table>
         <script type="text/javascript">
