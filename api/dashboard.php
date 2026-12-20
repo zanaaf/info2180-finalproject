@@ -18,8 +18,8 @@ if (isAdmin()) {
     $contactHtml = "";
     foreach ($getContacts as $contact) {
         $contactHtml .= sprintf(
-            '<tr><td>%s. %s %s</td><td>%s</td><td>%s</td><td><div class="dashboard-contact-type">%s</div></td><td><button class="dashboard-view-contact">View</button></td></tr>',
-            $contact["title"], $contact["firstname"], $contact["lastname"], $contact["email"], $contact["company"], $contact["type"]
+            '<tr><td>%s. %s %s</td><td>%s</td><td>%s</td><td><div class="dashboard-contact-type">%s</div></td><td><button class="dashboard-view-contact">View</button></td><td hidden>%d</td></tr>',
+            $contact["title"], $contact["firstname"], $contact["lastname"], $contact["email"], $contact["company"], $contact["type"], getUserID() == $contact["assigned_to"] ? 1 : 0
         );
     }
     
@@ -45,6 +45,7 @@ if (isAdmin()) {
                 <th>Company</th>
                 <th>Type</th>
                 <th></th>
+                <th hidden></th>
             <tr>
             $contactHtml
         </table>

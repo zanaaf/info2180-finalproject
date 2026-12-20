@@ -79,7 +79,7 @@ function onClick_dashboard_filter(event) {
         if (record.find("th")[0] != null) {
             record.show();
         }
-        else if (divisions.length >= 3) {
+        else if (divisions.length > 4) {
             switch (filterBy) {
                 case "all":
                     record.show();
@@ -93,6 +93,12 @@ function onClick_dashboard_filter(event) {
 
                 case "support":
                     if (divisions[3].textContent == "SUPPORT") {
+                        record.show();
+                    }
+                break;
+
+                case "assigned to me":
+                    if (divisions[5].textContent == "1") {
                         record.show();
                     }
                 break;
