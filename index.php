@@ -25,8 +25,8 @@
 
     <section id="navigation-container" hidden>
         <nav id="navigation-sidebar">
-            <a href="#" data-page="dashboard.php">Home</a>
-            <a href="#" data-page="new_contact.php">New Contact</a>
+            <a href="#" onclick="loadPage('dashboard.php')" data-page="dashboard.php">Home</a>
+            <a href="#" onclick="loadPage('new_contact.php')" data-page="new_contact.php">New Contact</a>
             <a href="#" data-page="users.php" id="users-link">Users</a>
             <hr>
             <a href="#" onclick="onClick_Logout(event)" id="logout">Logout</a>
