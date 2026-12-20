@@ -1,13 +1,14 @@
 <?php
 /*File: api/new_contact.php
- * Purpose: GET returns the New Contact form.
- *          POST validates and saves contact info.
- */
+ *Purpose: GET returns the New Contact form. POST validates and saves contact info.*/
 
-session_start();
+require_once '../includes/auth.php';
 require_once '../includes/db.php';
+header('Content-Type: application/json');
 
-$message = '';
+if (!isset($_SESSION['user_id'])){
+    echo json_encode(["success"=> false, "html"=> ""]);
+    exit;}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -20,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $type      = trim($_POST['type'] ?? '');
     $assignedTo = filter_input(INPUT_POST, 'assign', FILTER_VALIDATE_INT);
 
-    $createdBy = $_SESSION['user_id'] ?? 1;
+    $createdBy = $_SESSION['user_id'];
 
     try {
         $sql = "INSERT INTO Contacts 
@@ -41,35 +42,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':created_by'  => $createdBy
         ]);
 
-        $message = 'New contact added successfully!';
+        echo json_encode(["success"=> true, "message"=> 'New contact added successfully!']);
+        exit;
 
     } catch (PDOException $e) {
-        $message = 'Database error: Could not save contact. Please try again.';
+        echo json_encode(["success"=> false, "message"=> 'Database error: Could not save contact. Please try again.']);
+        exit;
     }
 
 }
 
 $stmt = $pdo->query("SELECT id, firstname, lastname FROM Users ORDER BY firstname ASC, lastname ASC");
 $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+ob_start();
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dolphin CRM</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-
-<body>
     <div id= "new-contact-heading"><h1>New Contact</h1></div>
 
-    <?php if ($message !== ''): ?>
-        <div id="new-contact-message"><?= htmlspecialchars($message) ?></div>
-    <?php endif; ?>
+    <div id="new-contact-message" hidden></div>
 
-    <form method= "POST" action= "new_contact.php" id= "new-contact-form">
+    <form method="POST" action="api/new_contact.php" id="new-contact-form">
         <div id= "new-contact-title" class= "label-box">
             <label for= "new-contact-title-box">Title</label>
             <select id= "new-contact-title-box" name= "title" required>
@@ -124,5 +116,5 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <button type= "submit" id= "new-contact-save-button">Save</button>
     </form>
-</body>
-</html>
+
+<?php echo json_encode(["success"=> true, "html" => ob_get_clean()]);

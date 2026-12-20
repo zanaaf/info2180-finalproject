@@ -27,7 +27,7 @@
         <nav id="navigation-sidebar">
             <a href="#" onclick="loadPage('dashboard.php')" data-page="dashboard.php">Home</a>
             <a href="#" onclick="loadPage('new_contact.php')" data-page="new_contact.php">New Contact</a>
-            <a href="#" data-page="users.php" id="users-link">Users</a>
+            <a href="#" onclick="loadPage('users.php')" data-page="users.php" id="users-link">Users</a>
             <hr>
             <a href="#" onclick="onClick_Logout(event)" id="logout">Logout</a>
         </nav>

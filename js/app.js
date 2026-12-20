@@ -107,3 +107,14 @@ function onClick_dashboard_filter(event) {
         }
     })
 }
+
+/*for adding a new contact */
+function onSubmit_NewContact(event) {
+    event.preventDefault();
+    fetch(event.target.action, {method:"post", body:new FormData(event.target)}).then(r=> r.json()).then(json=> {
+        var message= document.querySelector("#new-contact-message");
+        message.hidden= false;
+        message.textContent= json.message;
+        if (json.success) event.target.reset();
+    });
+}
