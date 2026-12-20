@@ -75,6 +75,7 @@ function onClick_dashboard_filter(event) {
     allRecords.forEach(r => {
         var record = jQuery(r);
         if (record.find("th").length != 0) {
+            record.show();
             return;
         }
 

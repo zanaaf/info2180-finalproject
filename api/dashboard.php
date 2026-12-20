@@ -29,18 +29,22 @@ if (getUserID() != -1) {   // any logged-in user (Admin or Member) can see the d
         $rowHTML = <<<EOF
         <tr>
             <td class="dashboard-contact-id" hidden>%d</td>
-            <td>%s. %s %s</td>
+            <td class="dashboard-contact-name">%s. %s %s</td>
             <td>%s</td>
             <td>%s</td>
-            <td><div class="dashboard-contact-type">%s</div></td>
+            <td><div class="dashboard-contact-type %s">%s</div></td>
             <td><button class="dashboard-view-contact">View</button></td>
             <td class="dashboard-contact-assigned" hidden>%d</td>
         </tr>
         EOF;
         $contactHtml .= sprintf(
             $rowHTML,
-            $contact["id"], $contact["title"], $contact["firstname"], $contact["lastname"], 
-            $contact["email"], $contact["company"], $contact["type"], getUserID() == $contact["assigned_to"] ? 1 : 0
+            $contact["id"], 
+            $contact["title"], $contact["firstname"], $contact["lastname"], 
+            $contact["email"], 
+            $contact["company"], 
+            strtolower($contact["type"]) == "support" ? "contact-type-support" : "contact-type-sales", $contact["type"], 
+            getUserID() == $contact["assigned_to"] ? 1 : 0
         );
     }
     
@@ -61,7 +65,7 @@ if (getUserID() != -1) {   // any logged-in user (Admin or Member) can see the d
         </div>
         <table id="dashboard-table">
             <tr id="dashboard-table-header">
-                <th hidden>Id<th>
+                <th hidden>Id</th>
                 <th>Name</th>
                 <th>Email</th>
                 <th>Company</th>
