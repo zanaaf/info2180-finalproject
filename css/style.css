@@ -230,3 +230,60 @@ main {
     border-collapse: collapse;
     text-align: left;;
 }
+
+/* New Contact Page */
+#new-contact-heading{
+    margin-top: 2rem;
+    margin-left: 2rem;
+}
+
+#new-contact-form {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 0.5fr;
+    gap: 0.5rem;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 0 1px 1px #B4B8BB;
+}
+
+#new-contact-title {
+    grid-column: span 2;
+    grid-row: 1;
+}
+
+#new-contact-save-button {
+    grid-column: span 2;
+    grid-row: 6;
+    align-self: right;
+    padding: 0.25rem 0.5rem;
+    width: 4rem;
+    justify-self: end;
+    background-color: #4E4AE5;
+    color: #F9F9F9;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+}
+
+label {
+    padding: 0.25rem;
+}
+
+.label-box {
+    display: flex;
+    flex-direction: column;
+    padding: 0.25rem;
+}
+
+.new-contact-box {
+    padding: 0.25rem 1rem;
+}
+
+#new-contact-title-box {
+    padding: 0.25rem 0.5rem;
+    width: 4rem;
+}
