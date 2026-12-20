@@ -20,6 +20,16 @@ function require_admin() {
     }
 }
 
+function isAdmin() {
+    return isset($_SESSION["role"]) && $_SESSION["role"] == "Admin";
+}
+function getUserID() {
+    if (isset($_SESSION['user_id'])) {
+        return $_SESSION['user_id'];
+    }
+    return -1;
+}
+
 function e($s) {
     return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8');
 }
