@@ -3,11 +3,24 @@
 */
 
 html {
-    /*background-color: #F3F4F6;*/
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 body {
     margin: 0;
+    height: 100vh;
+    box-sizing: border-box;
+}
+main {
+    overflow: hidden;
+    height: 100%;
+}
+#app-view {
+    padding: 1vmax;
+    padding-top: 3vmax;
+    height: 100%;
+    box-sizing: border-box;
+
+    background-color: #F3F4F6;
 }
 
 /* Website Header */
@@ -63,13 +76,13 @@ body {
 /* Login Page */
 #login-view {
     padding: 2vmax;
+    padding-top: 5vmax;
     height: 100%;
     box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
 
     background-color: white;
 }
@@ -134,4 +147,86 @@ body {
 
     font-weight: 500;
     text-align: center;
+}
+
+/* Dashboard Page */
+#dashboard-header {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    margin-bottom: 2rem;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+#dashboard-header > h1, #dashboard-table-container h3 {
+    margin: 0;
+}
+#dashboard-header > button {
+    padding: 0.7rem;
+
+    border-style: none;
+    border-radius: 5px;
+
+    background-color: #4E4AE5;
+    color: whitesmoke;
+    font-weight: 700;
+}
+#dashboard-table-container {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    padding: 1rem 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-items: start;
+
+    border-radius: 5px;
+    background-color: white;
+}
+#dashboard-table-filter, #dashboard-table-filter > ul {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    gap: 2rem;
+}
+#dashboard-table-filter {
+    margin-bottom: 1rem;
+}
+#dashboard-table-filter li {
+    list-style: none;
+}
+#dashboard-table-filter button {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #B4B8BB;
+
+    border-style: none;
+    background-color: white;
+}
+#dashboard-table-filter button:hover, #dashboard-table-filter .last-clicked {
+    color: #7C6FBF;
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+}
+#dashboard-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+#dashboard-table tr {
+    border-collapse: collapse;
+    border-style: solid;
+    border-color: #F3F4F6;
+    border-width: 0.1em;
+}
+#dashboard-table th {
+    background-color: #F3F4F6;
+}
+#dashboard-table th, #dashboard-table td {
+    padding: 0.5em;
+    border-collapse: collapse;
+    text-align: left;;
 }

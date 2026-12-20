@@ -5,6 +5,10 @@
  *   - submit handler: sends any form with data-ajax using fetch and shows the success or error message
  */
 
+jQuery().ready(function() {
+    loadPage("login");
+})
+
 /* Page Handling */
 
 function loadPage(page) {
@@ -59,4 +63,40 @@ function onSubmit_Login(event) {
 function onClick_Logout(event) {
     fetch("api/logout.php");
     loadPage("login");
+}
+
+/* Dashboard */
+function onClick_dashboard_filter(event) {
+    var recordsQuery = jQuery("#dashboard-table tr");
+    recordsQuery.hide();
+    var allRecords = recordsQuery.get();
+
+    var filterBy = event.target.textContent.toLowerCase();
+    allRecords.forEach(r => {
+        var record = jQuery(r);
+        var divisions = record.find("td").get();
+
+        if (record.find("th")[0] != null) {
+            record.show();
+        }
+        else if (divisions.length >= 3) {
+            switch (filterBy) {
+                case "all":
+                    record.show();
+                break;
+
+                case "sales lead":
+                    if (divisions[3].textContent == "SALES LEAD") {
+                        record.show();
+                    }
+                break;
+
+                case "support":
+                    if (divisions[3].textContent == "SUPPORT") {
+                        record.show();
+                    }
+                break;
+            }
+        }
+    })
 }

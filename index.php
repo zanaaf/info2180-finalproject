@@ -14,8 +14,8 @@
   <link rel="icon" href="images/website-logo.png"></icon>
   <link rel="stylesheet" href="css/style.css">
 
-  <script src="js/app.js" type="text/javascript"></script>
   <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+  <script src="js/app.js" type="text/javascript"></script>
 </head>
 <body>
     <header id="website-header">
