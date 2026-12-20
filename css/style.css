@@ -426,3 +426,168 @@ label {
     margin: 0 2rem 1rem 2rem;
 }
 
+
+/*for contact details page*/
+#dashboard-table {
+    width: 100%;
+}
+
+.dashboard-contact-type {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+}
+
+.contact-type-sales {
+    background-color: #FACC15;
+    color: #1F2937;
+}
+
+.contact-type-support {
+    background-color: #4E4AE5;
+    color:white;
+}
+
+.dashboard-view-contact {
+    border: none;
+    background: none;
+    color: #4E4AE5;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+.dashboard-contact-name {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#contact-header {
+    margin: 0 2rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+#contact-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#contact-header p {
+    margin: 0.25rem 0 0 0;
+    color: #6B7280;
+    font-size: 0.85rem;
+}
+
+#contact-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.contact-control{
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-control[data-action="assign"] {
+    background-color: #22C55E;
+    color:white;
+}
+.contact-control[data-action="switch"] {
+    background-color:#FACC15;
+    color:#1F2937;
+}
+
+#contact-details {
+    margin: 0 2rem 1.5rem 2rem;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    border-radius: 5px;
+    background-color: white;
+}
+
+#contact-details > div::first-line {
+    color: #6B7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#contact-notes {
+    margin: 0 2rem 2rem 2rem;
+
+    border-radius: 5px;
+    background-color: white;
+    overflow: hidden;
+}
+
+#contact-notes > h2 {
+    margin: 0;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 1rem;
+}
+
+.contact-note {
+    padding: 1rem 2rem 0 2rem;
+}
+
+.contact-note p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.contact-note small {
+    color: #6B7280;
+}
+
+#note-message {
+    margin: 1rem 2rem 0 2rem;
+}
+
+#note-form {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background-color: #F3F4F6;
+}
+
+#note-form label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#note-form textarea {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #D1D5DB;
+    border-radius: 5px;
+    font-family:inherit;
+    resize: vertical;
+}
+
+#note-form button {
+    display: block;
+    margin: 0.75rem 0 0 auto;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #4E4AE5;
+    color: #F9F9F9;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -1,4 +1,4 @@
 <?php
 /*File: api/add_note.php
- * Purpose: Saves a note on a contact.
-*/
+*Purpose: Allows user to save a note on a contact.s*/
+

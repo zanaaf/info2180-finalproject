@@ -1,6 +1,6 @@
 <?php
 /*File: api/new_contact.php
- *Purpose: GET returns the New Contact form. POST validates and saves contact info.*/
+ *Purpose: GET request returns the New Contact form. POST request validates and saves contact info.*/
 
 require_once '../includes/auth.php';
 require_once '../includes/db.php';
@@ -61,7 +61,7 @@ ob_start();
 
     <div id="new-contact-message" hidden></div>
 
-    <form method="POST" action="api/new_contact.php" id="new-contact-form">
+    <form method="POST" action="api/new_contact.php" id="new-contact-form" onsubmit="onSubmit_NewContact(event)">
         <div id= "new-contact-title" class= "label-box">
             <label for= "new-contact-title-box">Title</label>
             <select id= "new-contact-title-box" name= "title" required>

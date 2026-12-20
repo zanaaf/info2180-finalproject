@@ -118,3 +118,8 @@ function onSubmit_NewContact(event) {
         if (json.success) event.target.reset();
     });
 }
+
+/*for viewing a contact from the dashboard*/
+jQuery(document).on("click", ".dashboard-view-contact, .dashboard-contact-name", function() {
+    loadPage("contact.php?id="+jQuery(this).closest("tr").find(".dashboard-contact-id").text());
+});
