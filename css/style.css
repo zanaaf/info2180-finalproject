@@ -348,7 +348,7 @@ label {
     font-weight: 700;
 }
 
-#users-table-container, #new-user-container, #new-contact-container, #contact-details,#contact-notes{
+#users-table-container, #new-user-container, #new-contact-container{
     margin-left: 2rem;
     margin-right: 2rem;
     margin-bottom: 1rem;
@@ -428,44 +428,6 @@ label {
 
 
 /*for contact details page*/
-#dashboard-table {
-    width: 100%;
-}
-
-.dashboard-contact-type {
-    display: inline-block;
-    padding: 0.2rem 0.6rem;
-    border-radius: 5px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-
-}
-
-.contact-type-sales {
-    background-color: #FACC15;
-    color: #1F2937;
-}
-
-.contact-type-support {
-    background-color: #4E4AE5;
-    color:white;
-}
-
-.dashboard-view-contact {
-    border: none;
-    background: none;
-    color: #4E4AE5;
-    font-weight: 600;
-    cursor: pointer;
-
-}
-
-.dashboard-contact-name {
-    font-weight: 700;
-    cursor: pointer;
-}
-
 #contact-header {
     margin: 0 2rem 1.5rem 2rem;
     display: flex;
@@ -504,7 +466,7 @@ label {
     color:white;
 }
 .contact-control[data-action="switch"] {
-    background-color:#FACC15;
+    background-color:#F3CA49;
     color:#1F2937;
 }
 
