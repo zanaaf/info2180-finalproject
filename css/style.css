@@ -465,7 +465,11 @@ label {
     background-color: #22C55E;
     color:white;
 }
-.contact-control[data-action="switch"] {
+#contact-buttons .contact-type-support {
+    background-color: #6168EA;
+    color: white;
+}
+#contact-buttons .contact-type-sales {
     background-color:#F3CA49;
     color:#1F2937;
 }

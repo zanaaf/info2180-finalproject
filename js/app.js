@@ -15,17 +15,19 @@ function loadPage(page) {
     var sidebar = jQuery("#navigation-container");
     var login = jQuery("#login-view");
     var app = jQuery("#app-view")
-    const pages = [sidebar, login, app];
-    pages.forEach(p => p.hide())
     
     if (page == "login") {
+        sidebar.hide();
+        app.hide();
         login.show();
     }
     else {
-        sidebar.show();
+        login.hide();
+
         fetch("api/" + page, {method: "get"}).then(response => response.json()).then(json => {
             if (json["success"] != null && json["success"]) {
                 app.show();
+                sidebar.show();
                 if (json["html"] != null) {
                     app.html(json["html"]);
                 }
@@ -54,7 +56,9 @@ function onSubmit_Login(event) {
 
         if (json["success"] != null) {
             loadPage(json["success"] ? "dashboard.php" : "login");
-            event.target.reset();
+            if (json["success"]) {
+                event.target.reset();
+            }
         }
     }).catch(function(response) {
         alert("Issue with accessing login details.")
@@ -123,6 +127,33 @@ function onSubmit_NewContact(event) {
 jQuery(document).on("click", ".dashboard-view-contact, .dashboard-contact-name", function() {
     loadPage("contact.php?id="+jQuery(this).closest("tr").find(".dashboard-contact-id").text());
 });
+
+function onClick_contact_assignToMe(event) {
+    var id = event.target.dataset.id;
+    if (id == null) {
+        return;
+    }
+
+    var query = new FormData();
+    query.append("action", "assign");
+    query.append("id", id);
+
+    fetch("api/contact_controls.php", {method:"post", body: query});
+    loadPage("contact.php?id=" + id);
+}
+function onClick_contact_switchRole(event) {
+    var id = event.target.dataset.id;
+    if (id == null) {
+        return;
+    }
+
+    var query = new FormData();
+    query.append("action", "switch-role");
+    query.append("id", id);
+
+    fetch("api/contact_controls.php", {method:"post", body: query});
+    loadPage("contact.php?id=" + id);
+}
 
 /* for submitting a new user */
 function onSubmit_NewUser(event){
