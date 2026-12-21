@@ -123,3 +123,18 @@ function onSubmit_NewContact(event) {
 jQuery(document).on("click", ".dashboard-view-contact, .dashboard-contact-name", function() {
     loadPage("contact.php?id="+jQuery(this).closest("tr").find(".dashboard-contact-id").text());
 });
+
+/* for submitting a new user */
+function onSubmit_NewUser(event){
+    event.preventDefault();
+    var form= event.target;
+    var message= document.querySelector("#new-user-message");
+    form.querySelectorAll(".field-error").forEach(s => s.textContent = "")
+    fetch(form.action,{method: "post", body:new FormData(form)}).then(r => r.json()).then(json => {
+        message.hidden= false;
+        message.className= "form-message " + (json.success ? "success" : "error");
+        message.textContent= json.message || "";
+        for (var name in (json.errors || {})) {
+            form.elements[name].parentElement.querySelector(".field-error").textContent = json.errors[name];}
+        if (json.success) form.reset();
+    });}
