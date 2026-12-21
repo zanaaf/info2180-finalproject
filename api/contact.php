@@ -40,8 +40,8 @@ ob_start();
         <p>Updated on: <?= e(date('F j, Y, \a\t g:ia', strtotime($c["updated_at"]))) ?></p>
     </div>
     <div id="contact-buttons">
-        <button class="contact-control" data-action="assign" data-id="<?= (int)$c["id"] ?>">Assign to me</button>
-        <button class="contact-control" data-action="switch" data-id="<?= (int)$c["id"] ?>">Switch to <?= $switchTo ?></button>
+        <button class="contact-control" data-action="assign" onclick="onClick_contact_assignToMe(event)" data-id="<?= (int)$c["id"] ?>">Assign to me</button>
+        <button class="contact-control <?=(strtolower($c["type"]) == "support" ? "contact-type-sales" : "contact-type-support") ?>" onclick="onClick_contact_switchRole(event)" data-id="<?= (int)$c["id"] ?>">Switch to <?= $switchTo ?></button>
     </div>
 </div>
 
