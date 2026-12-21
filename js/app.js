@@ -138,3 +138,18 @@ function onSubmit_NewUser(event){
             form.elements[name].parentElement.querySelector(".field-error").textContent = json.errors[name];}
         if (json.success) form.reset();
     });}
+
+/* for adding a new note on contact page*/
+jQuery(document).on("submit", "#note-form", function(event){
+    event.preventDefault();
+    var form = event.target;
+    fetch(form.action, {method: "post", body: new FormData(form)}).then(r=>r.json()).then(json=>{
+        if (json.success){
+            loadPage("contact.php?id="+form.elements["contact_id"].value);}
+        else{
+            var message= document.querySelector("#note-message");
+            message.hidden= false;
+            message.className= "form-message error";
+            message.textContent= json.message;}
+    });
+});

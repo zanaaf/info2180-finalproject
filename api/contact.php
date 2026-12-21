@@ -36,7 +36,7 @@ ob_start();
 <div id="contact-header">
     <div>
         <h1><?= e($c["title"] . '. ' . $c["firstname"] . ' ' . $c["lastname"]) ?></h1>
-        <p>Created on: <?= e(date('F j, Y', strtotime($c["created_at"]))) ?> by <?= e($c["creator_name"]) ?></p>
+        <p>Created on: <?= e(date('F j, Y, \a\t g:ia', strtotime($c["created_at"]))) ?> by <?= e($c["creator_name"]) ?></p>
         <p>Updated on: <?= e(date('F j, Y, \a\t g:ia', strtotime($c["updated_at"]))) ?></p>
     </div>
     <div id="contact-buttons">
